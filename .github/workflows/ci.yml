@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: フォーマット
+        run: cargo fmt --check
+      - name: Lint (clippy)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: テスト
+        # HOUJIN_BANGOU_APP_ID (リポジトリの Secret) が未設定の場合、
+        # 実 API を呼ぶ統合テスト (tests/api.rs) はスキップされる
+        run: cargo test
+        env:
+          HOUJIN_BANGOU_APP_ID: ${{ secrets.HOUJIN_BANGOU_APP_ID }}
+      - name: ドキュメント
+        run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings

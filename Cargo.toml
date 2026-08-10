@@ -1,0 +1,23 @@
+[package]
+name = "houjin-bangou-api"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.86"
+authors = ["uiuifree"]
+description = "国税庁 法人番号システム Web-API (Ver.4) クライアント / Rust client for Japan NTA Corporate Number (Houjin Bangou) Web-API: lookup, name search, and diff sync"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/uiuifree/rust-houjin-bangou-api"
+homepage = "https://github.com/uiuifree/rust-houjin-bangou-api"
+documentation = "https://docs.rs/houjin-bangou-api"
+keywords = ["houjin-bangou", "corporate-number", "nta", "api-client", "japan"]
+categories = ["api-bindings", "web-programming::http-client"]
+readme = "README.md"
+
+[dependencies]
+reqwest = { version = "0.13", features = ["query"] }
+serde = { version = "1", features = ["derive"] }
+quick-xml = { version = "0.41", features = ["serialize"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+dotenvy = "0.15"
