@@ -74,7 +74,7 @@ mod error;
 mod query;
 mod types;
 
-pub use client::{HoujinBangouClient, HoujinBangouClientBuilder, DEFAULT_BASE_URL};
+pub use client::{DEFAULT_BASE_URL, HoujinBangouClient, HoujinBangouClientBuilder};
 pub use error::HoujinBangouError;
 pub use query::{CorporationKind, DiffQuery, NameQuery, NumQuery, SearchMode, SearchTarget};
 pub use types::{Corporation, CorporationsResponse};

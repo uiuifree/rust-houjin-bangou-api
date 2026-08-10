@@ -53,10 +53,11 @@ async fn name_search() {
         .await
         .expect("name 失敗");
     assert!(res.count >= 1);
-    assert!(res
-        .corporations
-        .iter()
-        .any(|c| c.corporate_number == TOYOTA));
+    assert!(
+        res.corporations
+            .iter()
+            .any(|c| c.corporate_number == TOYOTA)
+    );
 }
 
 #[tokio::test]

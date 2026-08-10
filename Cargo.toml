@@ -1,7 +1,7 @@
 [package]
 name = "houjin-bangou-api"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 rust-version = "1.86"
 authors = ["uiuifree"]
 description = "国税庁 法人番号システム Web-API (Ver.4) クライアント / Rust client for Japan NTA Corporate Number (Houjin Bangou) Web-API: lookup, name search, and diff sync"
